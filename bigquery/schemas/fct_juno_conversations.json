@@ -1,0 +1,52 @@
+[
+  {
+    "name": "conversation_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "user_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "started_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "platform",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "model_version",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "intent",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "n_user_messages",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "n_products_shown",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "n_merchant_clicks",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "user_feedback",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

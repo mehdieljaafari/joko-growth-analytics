@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth report, portfolio case study</title>
+<meta name="claude:search" content="A three-page growth report for a cashback app, built as a portfolio case study on simulated data. The first page states the conclusions with two key charts; the second covers the Juno shopping assistant's revenue and customer stickiness; the third covers net revenue quarter by quarter and the key retail periods. Bold green, black and white styling with interactive charts and tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+/* VOICE: a confident in-house growth report, finding first, numbers big.
+   IDEA: the monthly report a data analyst hands to the leadership team, three printed pages.
+   PICTURE: the two charts that carry the story, quarterly net revenue and the retention gap.
+   COLOUR and TYPE: flat brand green field, black ink, white paper; Outfit 800 for titles and figures.
+   LAYOUT: green title band, KPI row, charts, then conclusions; one page per tab, all pages when printed. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d100d);--ink:light-dark(#0b0b0b,#f1f5f1);--soft:light-dark(#5d655d,#a7b0a7);--line:light-dark(#e3e7e3,#273027);--panel:light-dark(#f5f8f5,#151a15);--green:#50F173;--deep:light-dark(#0f9a3f,#50F173);--grey:light-dark(#c9d0c9,#4a544a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;letter-spacing:-.02em}h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.01em}h3{font-size:17px;font-weight:600}
+p{margin:0}.muted{color:var(--soft);font-size:14px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#0b0b0b;color:#fff}.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.brand img{width:34px;height:34px;border-radius:9px;display:block}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.tabs a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--green);color:#000}.tabs a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.note{background:var(--green);color:#000;font-size:14px}.note .wrap{padding-block:8px;font-weight:600}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><span id="logo-slot"></span><span>Growth report · Data team</span></div>
+  <nav class="tabs" aria-label="Report pages">
+    <a href="#summary" data-p="summary">1 · Summary</a><a href="#juno" data-p="juno">2 · Juno</a><a href="#revenue" data-p="revenue">3 · Net revenue</a>
+  </nav>
+</div></header>
+<div class="note"><div class="wrap">Portfolio case study by a Data Analyst candidate. All figures are simulated; this report is not produced by or affiliated with Joko.</div></div>
+
+<style>
+.page{display:none}.page.on,html.all .page{display:block}
+.hero{background:var(--green);color:#000;padding:clamp(28px,4vw,56px) 0}.hero p{max-width:70ch;font-size:18px;margin-top:12px}.hero .meta{font-size:14px;font-weight:600;margin-top:16px;opacity:.75}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:-28px;position:relative}
+.kpi{background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kpi .l{font-size:14px;color:var(--soft);font-weight:600}.kpi .v{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:800;font-size:14px;background:var(--green);color:#000}.pill.flat{background:var(--grey);color:var(--ink)}
+.sec{padding:clamp(26px,3.5vw,48px) 0 0}.sec>.wrap>p.lead{max-width:78ch;margin-top:10px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--panel);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{fill:var(--soft);font:13px Outfit,system-ui,sans-serif}.fig text.v{fill:var(--ink);font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft)}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#0b0b0b;color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:260px;z-index:3;display:none}.tip b{display:block}
+.end{height:48px}
+</style>
+
+<main>
+<!-- PAGE 1 -->
+<section class="page" id="p-summary">
+  <style>
+  .concl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px 30px;margin-top:18px}
+  .concl h3{font-size:19px;font-weight:800;margin-bottom:6px}.concl p{color:var(--ink)}.concl b{font-weight:800}
+  .reco{margin-top:24px;border-left:6px solid var(--green);padding:6px 0 6px 16px;max-width:80ch}
+  </style>
+  <div class="hero"><div class="wrap">
+    <h1>Net revenue more than doubled again, and Juno now earns 1 euro in 9</h1>
+    <p>Two questions from leadership: how fast is the company growing once seasonality is accounted for, and what does Juno really bring in revenue and customer loyalty.</p>
+    <p class="meta">Data to 29 November 2026 · France and United States · internal, test and banned accounts and cancelled purchases excluded</p>
+  </div></div>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><span class="l">Net revenue, Q3 2026</span><span class="v num">€79.0k</span><span><span class="pill">+129.6%</span> <span class="muted">vs Q3 2025</span></span></div>
+      <div class="kpi"><span class="l">Net revenue, last 12 months</span><span class="v num">€290.5k</span><span><span class="pill">+144.7%</span> <span class="muted">vs the 12 months before</span></span></div>
+      <div class="kpi"><span class="l">Share of net revenue via Juno, Nov 2026</span><span class="v num">11.5%</span><span class="muted">4.1% in Nov 2025</span></div>
+      <div class="kpi"><span class="l">Effect of Juno on 90-day repeat purchase (A/B test)</span><span class="v num">0.0 pts</span><span class="muted">95% CI −3.3 to +3.3 pts</span></div>
+    </div>
+  </div>
+  <div class="sec"><div class="wrap">
+    <div class="grid2">
+      <div class="card"><h3>Net revenue by quarter: each year more than doubles the last</h3>
+        <div class="legend"><span><i style="background:var(--grey)"></i>2024</span><span><i style="background:var(--ink)"></i>2025</span><span><i style="background:var(--green);outline:1.5px solid var(--ink)"></i>2026</span></div>
+        <div class="fig" id="s-quarters"></div>
+        <p class="muted">Q4 2026 covers October and November only; its growth is measured against the same two months of 2025.</p></div>
+      <div class="card"><h3>Juno users are more loyal, but Juno is not what makes them stay</h3>
+        <div id="s-ret"></div>
+        <p class="muted">Observed: new members July 2025 – August 2026, by Juno use in their first 14 days. Test: onboarding experiment, Juno shown at random.</p></div>
+    </div>
+  </div></div>
+  <div class="sec"><div class="wrap">
+    <h2>What the numbers say</h2>
+    <div class="concl">
+      <div><h3>Growth is still above 2× a year</h3><p>Net revenue reached <b>€79.0k in Q3 2026 (+130%)</b> and <b>€290.5k over 12 months (+145%)</b>. Growth slows as the base grows (Q1 2025 was +477%), but every 2026 quarter is still more than double its 2025 equivalent.</p></div>
+      <div><h3>Seasonality is strong and predictable</h3><p>Growth taken out, <b>Q4 is the strongest quarter (index 109)</b> and Q2 the weakest (94). <b>Black Friday week runs +74% above a normal week</b>, down from +107% in 2025 as activity spreads across the year; Christmas adds about +70%. Mid-August in France and the last week of December are the troughs.</p></div>
+      <div><h3>Juno is now a real revenue channel</h3><p>Juno brought <b>11.5% of net revenue in November 2026</b>, up from 4.1%, and <b>€32.7k over 12 months</b>. Two engines: more members talking to it, and the <b>Juno 2.0 step in March 2026</b> that lifted conversion from 17% to 25%. A validated Juno purchase earns as much as one from the app (about €2.10).</p></div>
+      <div><h3>Juno does not yet create loyalty</h3><p>Early Juno users make a <b>repeat purchase twice as often (60% vs 33%)</b>, but the randomised onboarding test shows <b>no effect on retention or repeat purchase</b> and a +2.7-point, non-significant lift in first purchases: engaged members choose Juno.</p></div>
+    </div>
+    <p class="reco"><b>Recommendation.</b> Keep investing in Juno’s conversion, which pays now, and test retention-focused features (alerts, follow-ups, wish lists) before counting on Juno for loyalty. Plan Q4 capacity and marketing around the Black Friday to Christmas peak.</p>
+  </div></div>
+  <div class="end"></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p-juno">
+  <style>
+  .bars{display:flex;flex-direction:column;gap:12px}.brow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;align-items:center}
+  .brow .lab{font-size:14px;font-weight:600}.brow .set{display:flex;flex-direction:column;gap:3px}
+  .bar{display:flex;align-items:center;gap:8px;height:16px}.bar span.f{height:100%;border-radius:5px;flex:none}.bar span.t{font-size:13px;font-weight:600;white-space:nowrap}
+  .diverge .bar{position:relative}.zero{border-left:1.5px solid var(--soft)}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}th{text-align:right;font-size:13px;color:var(--soft);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--ink)}td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}td.g{color:var(--deep);font-weight:800}
+  .scroll{overflow-x:auto}
+  </style>
+  <div class="hero"><div class="wrap">
+    <h1>Juno grows revenue, not yet loyalty</h1>
+    <p>Juno’s share of net revenue has almost tripled in a year, driven by steady adoption and the Juno 2.0 conversion jump. The randomised onboarding test shows the loyalty of Juno users comes from who they are, not from Juno.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><span class="l">Share of net revenue via Juno, Nov 2026</span><span class="v num">11.5%</span><span class="muted">4.1% in Nov 2025</span></div>
+      <div class="kpi"><span class="l">Net revenue via Juno, Dec 2025 – Nov 2026</span><span class="v num">€32.7k</span><span class="muted">11.3% of all net revenue</span></div>
+      <div class="kpi"><span class="l">Shopping conversations ending in a purchase</span><span class="v num">25.4%</span><span class="muted">Juno 2.0, vs 17.1% with Juno 1.x</span></div>
+      <div class="kpi"><span class="l">Onboarding test, first purchase in 30 days</span><span class="v num">+2.7 pts</span><span><span class="pill flat">not significant</span> <span class="muted">CI −0.7 to +6.1</span></span></div>
+    </div>
+  </div>
+  <div class="sec"><div class="wrap">
+    <h2>Juno’s weight in revenue</h2>
+    <p class="lead">Usage has grown steadily since the launch; Juno 2.0, released on 10 March 2026, added a one-off jump in conversion that has held since. Black Friday week dilutes the share because every other channel peaks too.</p>
+    <div class="card" style="margin-top:18px"><h3>Share of weekly net revenue made through Juno</h3><div class="fig" id="j-share"></div></div>
+    <div class="grid2">
+      <div class="card"><h3>Engine 1: members with a shopping conversation each week</h3><div class="fig" id="j-users" style="min-height:220px"></div></div>
+      <div class="card"><h3>Engine 2: shopping conversations ending in a purchase</h3><div class="fig" id="j-conv" style="min-height:220px"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Juno 1.x versus Juno 2.0</h3>
+        <div class="legend"><span><i style="background:var(--grey)"></i>Juno 1.x</span><span><i style="background:var(--green)"></i>Juno 2.0</span></div>
+        <div class="bars" id="j-version"></div><p class="muted">Shopping conversations started before November 2026; a conversion is a non-cancelled purchase linked to the conversation.</p></div>
+      <div class="card"><h3>Net revenue per validated purchase, 2026</h3><div class="bars" id="j-value"></div>
+        <p class="muted">A Juno purchase earns as much as one from the app or the extension: Juno adds revenue without diluting margin.</p></div>
+    </div>
+  </div></div>
+  <div class="sec"><div class="wrap">
+    <h2>Customer stickiness</h2>
+    <p class="lead">Members who talk to Juno in their first 14 days stay active longer and buy again far more often. The onboarding test, which randomly showed Juno to half of new members, finds no such difference.</p>
+    <div class="grid2">
+      <div class="card"><h3>Observed gap versus test effect</h3><div id="j-ret"></div></div>
+      <div class="card"><h3>The heaviest Juno users were already the most active shoppers</h3>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Purchases outside Juno</span><span><i style="background:var(--green)"></i>Through Juno</span></div>
+        <div class="bars" id="j-sel"></div><p class="muted">Average purchases in the first 180 days by number of Juno conversations, members who signed up June 2025 – May 2026. Members with 8+ conversations make 3× more purchases outside Juno than non-users: engagement leads to Juno, not the reverse.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>First 90 days, in figures</h3><div class="scroll"><table>
+        <thead><tr><th>Metric</th><th>No Juno → Juno (observed)</th><th>Gap</th><th>Control → Juno shown (test)</th><th>Effect (95% CI)</th></tr></thead>
+        <tbody id="j-ret-t"></tbody></table></div>
+        <p class="muted">Revenue per member is not tested: its +8% is directional only. With about 1,600 members per group, the test can only detect effects of 3 to 4 points.</p></div>
+    <div class="card" style="margin-top:16px"><h3>Adoption depends on the acquisition channel, not the country</h3>
+        <div class="legend"><span><i style="background:var(--ink)"></i>France</span><span><i style="background:var(--green)"></i>United States</span></div>
+        <div class="bars" id="j-chan"></div><p class="muted">Share of new members (January – August 2026) who talked to Juno within 90 days.</p></div>
+  </div></div>
+  <div class="end"></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p-revenue">
+  <style>
+  .chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font:600 14px Outfit,system-ui,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+  .chips button[aria-pressed=true]{background:var(--green);color:#000;border-color:#000}.chips button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  details{margin-top:28px;border:2px solid var(--line);border-radius:18px;padding:14px 18px}summary{font-weight:800;cursor:pointer}details ul{margin:10px 0 0;padding-left:1.2em}
+  </style>
+  <div class="hero"><div class="wrap">
+    <h1>Every quarter of 2026 is more than double 2025</h1>
+    <p>Net revenue compared quarter with quarter across years, which removes seasonality from growth, and the retail moments that push weeks far above or below the trend.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><span class="l">Last complete quarter · Q3 2026</span><span class="v num">€79.0k</span><span><span class="pill">+129.6%</span> <span class="muted">vs Q3 2025</span></span></div>
+      <div class="kpi"><span class="l">Q4 2026 to date (Oct–Nov)</span><span class="v num">€69.4k</span><span><span class="pill">+129.6%</span> <span class="muted">vs Oct–Nov 2025</span></span></div>
+      <div class="kpi"><span class="l">Last 12 months · Dec 2025 – Nov 2026</span><span class="v num">€290.5k</span><span><span class="pill">+144.7%</span> <span class="muted">vs 12 months before</span></span></div>
+      <div class="kpi"><span class="l">Black Friday &amp; Cyber Week 2026</span><span class="v num">+73.5%</span><span class="muted">vs a normal week · €12.6k that week</span></div>
+    </div>
+  </div>
+  <div class="sec"><div class="wrap">
+    <h2>Same quarter, year after year</h2>
+    <div class="grid2">
+      <div class="card"><div class="legend"><span><i style="background:var(--grey)"></i>2024</span><span><i style="background:var(--ink)"></i>2025</span><span><i style="background:var(--green);outline:1.5px solid var(--ink)"></i>2026</span></div><div class="fig" id="r-quarters"></div></div>
+      <div class="card"><div class="scroll"><table><thead><tr><th>Quarter</th><th>2024</th><th>2025</th><th>2026</th><th>Growth 2025</th><th>Growth 2026</th></tr></thead><tbody id="r-yoy"></tbody></table></div>
+        <p class="muted">* October–November only, compared with October–November 2025. Growth slows as the base grows, from +477% in Q1 2025 to +130% in Q3 2026.</p></div>
+    </div>
+  </div></div>
+  <div class="sec"><div class="wrap">
+    <h2>Key moments of the year</h2>
+    <p class="lead">Each period’s average week compared with a normal week, the median of the 8 weeks before it. French sales and the August slowdown use French data, Prime Day and back to school use US data. Pick a period to highlight it.</p>
+    <div class="chips" id="r-chips" style="margin-top:14px"></div>
+    <div class="card" style="margin-top:14px"><div class="legend"><span><i style="background:var(--ink)"></i>Weekly net revenue</span><span><i style="background:transparent;border-top:2px dashed var(--soft);height:0;border-radius:0;width:18px"></i>Trend (52-week moving average)</span><span><i style="background:var(--green);opacity:.5"></i>Key period</span></div><div class="fig" id="r-time" style="min-height:300px"></div></div>
+    <div class="grid2">
+      <div class="card"><h3>Uplift versus a normal week</h3><div class="legend"><span><i style="background:var(--grey)"></i>2024</span><span><i style="background:var(--ink)"></i>2025</span><span><i style="background:var(--green)"></i>2026</span></div><div class="bars diverge" id="r-up"></div></div>
+      <div class="card"><h3>Seasonal index, growth removed (bars show the gap to 100 = trend)</h3><div class="legend"><span><i style="background:var(--grey)"></i>2024</span><span><i style="background:var(--ink)"></i>2025</span><span><i style="background:var(--green)"></i>2026</span><span><i style="background:var(--deep)"></i>Average</span></div><div class="bars" id="r-idx"></div>
+        <p class="muted">Each week divided by its centred 52-week moving average, averaged by quarter; measurable from July 2024 to May 2026.</p></div>
+    </div>
+    <details><summary>Definitions and limits</summary><ul>
+      <li>Net revenue: commissions received from partner merchants minus cashback paid to members, in euros (US amounts at the ECB rate of the purchase date). Cancelled purchases excluded.</li>
+      <li>Weeks run Monday to Sunday. A key period counts every week overlapping it by at least 3 days.</li>
+      <li>The United States launched in March 2025, which inflates 2025 growth rates.</li>
+      <li>Recent purchases still pending can be cancelled, so the last weeks may be slightly overstated.</li>
+      <li>All figures are simulated for a portfolio case study and are not Joko’s figures.</li>
+    </ul></details>
+  </div></div>
+  <div class="end"></div>
+</section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script type="application/json" id="data">{"quarterly":[{"period":"Q1 2024","year":"2024","quarter":"Q1","months_covered":3,"partial":false,"months_label":"Jan–Mar","revenue_eur":3610,"same_months_last_year_eur":null,"yoy_growth_pct":null},{"period":"Q2 2024","year":"2024","quarter":"Q2","months_covered":3,"partial":false,"months_label":"Apr–Jun","revenue_eur":8341,"same_months_last_year_eur":null,"yoy_growth_pct":null},{"period":"Q3 2024","year":"2024","quarter":"Q3","months_covered":3,"partial":false,"months_label":"Jul–Sep","revenue_eur":12494,"same_months_last_year_eur":null,"yoy_growth_pct":null},{"period":"Q4 2024","year":"2024","quarter":"Q4","months_covered":3,"partial":false,"months_label":"Oct–Dec","revenue_eur":19273,"same_months_last_year_eur":null,"yoy_growth_pct":null},{"period":"Q1 2025","year":"2025","quarter":"Q1","months_covered":3,"partial":false,"months_label":"Jan–Mar","revenue_eur":20842,"same_months_last_year_eur":3610,"yoy_growth_pct":477.3},{"period":"Q2 2025","year":"2025","quarter":"Q2","months_covered":3,"partial":false,"months_label":"Apr–Jun","revenue_eur":25294,"same_months_last_year_eur":8341,"yoy_growth_pct":203.2},{"period":"Q3 2025","year":"2025","quarter":"Q3","months_covered":3,"partial":false,"months_label":"Jul–Sep","revenue_eur":34409,"same_months_last_year_eur":12494,"yoy_growth_pct":175.4},{"period":"Q4 2025","year":"2025","quarter":"Q4","months_covered":3,"partial":false,"months_label":"Oct–Dec","revenue_eur":50751,"same_months_last_year_eur":19273,"yoy_growth_pct":163.3},{"period":"Q1 2026","year":"2026","quarter":"Q1","months_covered":3,"partial":false,"months_label":"Jan–Mar","revenue_eur":55846,"same_months_last_year_eur":20842,"yoy_growth_pct":167.9},{"period":"Q2 2026","year":"2026","quarter":"Q2","months_covered":3,"partial":false,"months_label":"Apr–Jun","revenue_eur":65760,"same_months_last_year_eur":25294,"yoy_growth_pct":160},{"period":"Q3 2026","year":"2026","quarter":"Q3","months_covered":3,"partial":false,"months_label":"Jul–Sep","revenue_eur":79000,"same_months_last_year_eur":34409,"yoy_growth_pct":129.6},{"period":"Q4 2026","year":"2026","quarter":"Q4","months_covered":2,"partial":true,"months_label":"Oct–Nov","revenue_eur":69368,"same_months_last_year_eur":30206,"yoy_growth_pct":129.6}],"yoy":[{"quarter":"Q1","revenue_2024_eur":3610,"revenue_2025_eur":20842,"revenue_2026_eur":55846,"growth_2025_pct":477.3,"growth_2026_pct":167.9,"note_2026":""},{"quarter":"Q2","revenue_2024_eur":8341,"revenue_2025_eur":25294,"revenue_2026_eur":65760,"growth_2025_pct":203.2,"growth_2026_pct":160,"note_2026":""},{"quarter":"Q3","revenue_2024_eur":12494,"revenue_2025_eur":34409,"revenue_2026_eur":79000,"growth_2025_pct":175.4,"growth_2026_pct":129.6,"note_2026":""},{"quarter":"Q4","revenue_2024_eur":19273,"revenue_2025_eur":50751,"revenue_2026_eur":69368,"growth_2025_pct":163.3,"growth_2026_pct":129.6,"note_2026":"Oct–Nov only"}],"periods":[{"key":"fr_summer_sales","period":"French summer sales","year":"2024","scope":"FR","start":"2024-06-25","end":"2024-07-22","first_week":"2024-06-24","last_week":"2024-07-15","weeks":4,"avg_weekly_revenue_eur":1000,"normal_week_eur":702,"uplift_pct":42.5},{"key":"august_slowdown","period":"August slowdown (France)","year":"2024","scope":"FR","start":"2024-08-01","end":"2024-08-20","first_week":"2024-07-29","last_week":"2024-08-12","weeks":3,"avg_weekly_revenue_eur":754,"normal_week_eur":893,"uplift_pct":-15.6},{"key":"black_friday","period":"Black Friday & Cyber Week","year":"2024","scope":"All","start":"2024-11-25","end":"2024-12-02","first_week":"2024-11-25","last_week":"2024-11-25","weeks":1,"avg_weekly_revenue_eur":2648,"normal_week_eur":1173,"uplift_pct":125.8},{"key":"christmas","period":"Christmas shopping","year":"2024","scope":"All","start":"2024-12-01","end":"2024-12-21","first_week":"2024-12-02","last_week":"2024-12-16","weeks":3,"avg_weekly_revenue_eur":2052,"normal_week_eur":1220,"uplift_pct":68.2},{"key":"year_end_lull","period":"Christmas to New Year lull","year":"2024","scope":"All","start":"2024-12-24","end":"2024-12-31","first_week":"2024-12-23","last_week":"2024-12-23","weeks":1,"avg_weekly_revenue_eur":1025,"normal_week_eur":1492,"uplift_pct":-31.3},{"key":"fr_winter_sales","period":"French winter sales","year":"2025","scope":"FR","start":"2025-01-08","end":"2025-02-04","first_week":"2025-01-06","last_week":"2025-01-27","weeks":4,"avg_weekly_revenue_eur":1800,"normal_week_eur":1555,"uplift_pct":15.8},{"key":"fr_summer_sales","period":"French summer sales","year":"2025","scope":"FR","start":"2025-06-25","end":"2025-07-22","first_week":"2025-06-23","last_week":"2025-07-14","weeks":4,"avg_weekly_revenue_eur":2451,"normal_week_eur":1859,"uplift_pct":31.9},{"key":"prime_day","period":"Prime Day (US)","year":"2025","scope":"US","start":"2025-07-08","end":"2025-07-11","first_week":"2025-07-07","last_week":"2025-07-07","weeks":1,"avg_weekly_revenue_eur":440,"normal_week_eur":169,"uplift_pct":160.4},{"key":"august_slowdown","period":"August slowdown (France)","year":"2025","scope":"FR","start":"2025-08-01","end":"2025-08-20","first_week":"2025-07-28","last_week":"2025-08-18","weeks":4,"avg_weekly_revenue_eur":1942,"normal_week_eur":2290,"uplift_pct":-15.2},{"key":"back_to_school","period":"Back to school (US)","year":"2025","scope":"US","start":"2025-08-05","end":"2025-08-25","first_week":"2025-08-04","last_week":"2025-08-18","weeks":3,"avg_weekly_revenue_eur":428,"normal_week_eur":250,"uplift_pct":71.7},{"key":"black_friday","period":"Black Friday & Cyber Week","year":"2025","scope":"All","start":"2025-11-24","end":"2025-12-01","first_week":"2025-11-24","last_week":"2025-11-24","weeks":1,"avg_weekly_revenue_eur":6318,"normal_week_eur":3054,"uplift_pct":106.9},{"key":"christmas","period":"Christmas shopping","year":"2025","scope":"All","start":"2025-12-01","end":"2025-12-21","first_week":"2025-12-01","last_week":"2025-12-15","weeks":3,"avg_weekly_revenue_eur":5299,"normal_week_eur":3102,"uplift_pct":70.9},{"key":"year_end_lull","period":"Christmas to New Year lull","year":"2025","scope":"All","start":"2025-12-24","end":"2025-12-31","first_week":"2025-12-22","last_week":"2025-12-29","weeks":2,"avg_weekly_revenue_eur":3387,"normal_week_eur":4015,"uplift_pct":-15.6},{"key":"fr_winter_sales","period":"French winter sales","year":"2026","scope":"FR","start":"2026-01-08","end":"2026-02-04","first_week":"2026-01-05","last_week":"2026-02-02","weeks":5,"avg_weekly_revenue_eur":3174,"normal_week_eur":2880,"uplift_pct":10.2},{"key":"fr_summer_sales","period":"French summer sales","year":"2026","scope":"FR","start":"2026-06-25","end":"2026-07-22","first_week":"2026-06-22","last_week":"2026-07-20","weeks":5,"avg_weekly_revenue_eur":3942,"normal_week_eur":3348,"uplift_pct":17.8},{"key":"prime_day","period":"Prime Day (US)","year":"2026","scope":"US","start":"2026-07-08","end":"2026-07-11","first_week":"2026-07-06","last_week":"2026-07-06","weeks":1,"avg_weekly_revenue_eur":2590,"normal_week_eur":1750,"uplift_pct":48},{"key":"august_slowdown","period":"August slowdown (France)","year":"2026","scope":"FR","start":"2026-08-01","end":"2026-08-20","first_week":"2026-08-03","last_week":"2026-08-17","weeks":3,"avg_weekly_revenue_eur":3142,"normal_week_eur":3811,"uplift_pct":-17.6},{"key":"back_to_school","period":"Back to school (US)","year":"2026","scope":"US","start":"2026-08-05","end":"2026-08-25","first_week":"2026-08-03","last_week":"2026-08-17","weeks":3,"avg_weekly_revenue_eur":2665,"normal_week_eur":1992,"uplift_pct":33.8},{"key":"black_friday","period":"Black Friday & Cyber Week","year":"2026","scope":"All","start":"2026-11-23","end":"2026-11-30","first_week":"2026-11-23","last_week":"2026-11-23","weeks":1,"avg_weekly_revenue_eur":12576,"normal_week_eur":7251,"uplift_pct":73.5}],"rev_kpis":[{"kpi":"last_quarter","label":"Q3 2026","value":79000,"growth_pct":129.6},{"kpi":"quarter_to_date","label":"Q4 2026 to date (Oct–Nov)","value":69368,"growth_pct":129.6},{"kpi":"last_12_months","label":"Dec 2025 – Nov 2026","value":290519,"growth_pct":144.7},{"kpi":"black_friday","label":"Black Friday & Cyber Week 2026","value":12576,"growth_pct":73.5}],"weekly":[{"w":"2024-01-01","v":14,"t":null},{"w":"2024-01-08","v":75,"t":null},{"w":"2024-01-15","v":148,"t":null},{"w":"2024-01-22","v":239,"t":null},{"w":"2024-01-29","v":249,"t":null},{"w":"2024-02-05","v":243,"t":null},{"w":"2024-02-12","v":352,"t":null},{"w":"2024-02-19","v":309,"t":null},{"w":"2024-02-26","v":323,"t":null},{"w":"2024-03-04","v":394,"t":null},{"w":"2024-03-11","v":395,"t":null},{"w":"2024-03-18","v":384,"t":null},{"w":"2024-03-25","v":485,"t":null},{"w":"2024-04-01","v":483,"t":null},{"w":"2024-04-08","v":515,"t":null},{"w":"2024-04-15","v":555,"t":null},{"w":"2024-04-22","v":394,"t":null},{"w":"2024-04-29","v":447,"t":null},{"w":"2024-05-06","v":655,"t":null},{"w":"2024-05-13","v":662,"t":null},{"w":"2024-05-20","v":686,"t":null},{"w":"2024-05-27","v":736,"t":null},{"w":"2024-06-03","v":718,"t":null},{"w":"2024-06-10","v":752,"t":null},{"w":"2024-06-17","v":814,"t":null},{"w":"2024-06-24","v":923,"t":null},{"w":"2024-07-01","v":931,"t":848},{"w":"2024-07-08","v":1056,"t":875},{"w":"2024-07-15","v":1091,"t":905},{"w":"2024-07-22","v":863,"t":937},{"w":"2024-07-29","v":805,"t":970},{"w":"2024-08-05","v":716,"t":999},{"w":"2024-08-12","v":740,"t":1021},{"w":"2024-08-19","v":934,"t":1042},{"w":"2024-08-26","v":1068,"t":1065},{"w":"2024-09-02","v":1017,"t":1088},{"w":"2024-09-09","v":1156,"t":1109},{"w":"2024-09-16","v":972,"t":1133},{"w":"2024-09-23","v":1025,"t":1158},{"w":"2024-09-30","v":1081,"t":1179},{"w":"2024-10-07","v":1040,"t":1200},{"w":"2024-10-14","v":1046,"t":1222},{"w":"2024-10-21","v":1201,"t":1247},{"w":"2024-10-28","v":1249,"t":1274},{"w":"2024-11-04","v":1144,"t":1298},{"w":"2024-11-11","v":1239,"t":1321},{"w":"2024-11-18","v":1239,"t":1345},{"w":"2024-11-25","v":2648,"t":1370},{"w":"2024-12-02","v":2437,"t":1395},{"w":"2024-12-09","v":1984,"t":1421},{"w":"2024-12-16","v":1734,"t":1447},{"w":"2024-12-23","v":1025,"t":1477},{"w":"2024-12-30","v":1376,"t":1510},{"w":"2025-01-06","v":1520,"t":1544},{"w":"2025-01-13","v":1859,"t":1577},{"w":"2025-01-20","v":1916,"t":1610},{"w":"2025-01-27","v":1906,"t":1640},{"w":"2025-02-03","v":1619,"t":1668},{"w":"2025-02-10","v":1322,"t":1698},{"w":"2025-02-17","v":1448,"t":1728},{"w":"2025-02-24","v":1595,"t":1760},{"w":"2025-03-03","v":1513,"t":1793},{"w":"2025-03-10","v":1524,"t":1823},{"w":"2025-03-17","v":1767,"t":1855},{"w":"2025-03-24","v":1603,"t":1889},{"w":"2025-03-31","v":1553,"t":1926},{"w":"2025-04-07","v":1662,"t":1963},{"w":"2025-04-14","v":1741,"t":2001},{"w":"2025-04-21","v":1821,"t":2037},{"w":"2025-04-28","v":1786,"t":2074},{"w":"2025-05-05","v":1858,"t":2109},{"w":"2025-05-12","v":1802,"t":2146},{"w":"2025-05-19","v":2035,"t":2185},{"w":"2025-05-26","v":1976,"t":2239},{"w":"2025-06-02","v":2090,"t":2309},{"w":"2025-06-09","v":2093,"t":2374},{"w":"2025-06-16","v":2182,"t":2433},{"w":"2025-06-23","v":2628,"t":2484},{"w":"2025-06-30","v":2676,"t":2526},{"w":"2025-07-07","v":2844,"t":2571},{"w":"2025-07-14","v":2803,"t":2621},{"w":"2025-07-21","v":2522,"t":2673},{"w":"2025-07-28","v":2312,"t":2725},{"w":"2025-08-04","v":2145,"t":2779},{"w":"2025-08-11","v":2335,"t":2835},{"w":"2025-08-18","v":2548,"t":2890},{"w":"2025-08-25","v":2781,"t":2942},{"w":"2025-09-01","v":2645,"t":2991},{"w":"2025-09-08","v":2732,"t":3043},{"w":"2025-09-15","v":2649,"t":3097},{"w":"2025-09-22","v":2907,"t":3150},{"w":"2025-09-29","v":3033,"t":3206},{"w":"2025-10-06","v":3002,"t":3263},{"w":"2025-10-13","v":2953,"t":3323},{"w":"2025-10-20","v":3128,"t":3386},{"w":"2025-10-27","v":3075,"t":3450},{"w":"2025-11-03","v":2978,"t":3512},{"w":"2025-11-10","v":3326,"t":3571},{"w":"2025-11-17","v":3172,"t":3627},{"w":"2025-11-24","v":6318,"t":3684},{"w":"2025-12-01","v":6026,"t":3742},{"w":"2025-12-08","v":5167,"t":3800},{"w":"2025-12-15","v":4704,"t":3859},{"w":"2025-12-22","v":3358,"t":3919},{"w":"2025-12-29","v":3416,"t":3983},{"w":"2026-01-05","v":4124,"t":4051},{"w":"2026-01-12","v":4470,"t":4119},{"w":"2026-01-19","v":4718,"t":4182},{"w":"2026-01-26","v":4494,"t":4245},{"w":"2026-02-02","v":4636,"t":4309},{"w":"2026-02-09","v":4171,"t":4372},{"w":"2026-02-16","v":4325,"t":4442},{"w":"2026-02-23","v":4128,"t":4507},{"w":"2026-03-02","v":4060,"t":4569},{"w":"2026-03-09","v":4403,"t":4634},{"w":"2026-03-16","v":4483,"t":4700},{"w":"2026-03-23","v":4390,"t":4767},{"w":"2026-03-30","v":4601,"t":4828},{"w":"2026-04-06","v":4566,"t":4894},{"w":"2026-04-13","v":5019,"t":4968},{"w":"2026-04-20","v":5174,"t":5045},{"w":"2026-04-27","v":5031,"t":5125},{"w":"2026-05-04","v":5057,"t":5209},{"w":"2026-05-11","v":4753,"t":5296},{"w":"2026-05-18","v":4967,"t":5381},{"w":"2026-05-25","v":4965,"t":5484},{"w":"2026-06-01","v":5089,"t":null},{"w":"2026-06-08","v":5159,"t":null},{"w":"2026-06-15","v":5206,"t":null},{"w":"2026-06-22","v":5883,"t":null},{"w":"2026-06-29","v":6066,"t":null},{"w":"2026-07-06","v":6525,"t":null},{"w":"2026-07-13","v":6171,"t":null},{"w":"2026-07-20","v":5689,"t":null},{"w":"2026-07-27","v":5762,"t":null},{"w":"2026-08-03","v":5291,"t":null},{"w":"2026-08-10","v":5788,"t":null},{"w":"2026-08-17","v":6341,"t":null},{"w":"2026-08-24","v":5798,"t":null},{"w":"2026-08-31","v":6079,"t":null},{"w":"2026-09-07","v":5967,"t":null},{"w":"2026-09-14","v":6327,"t":null},{"w":"2026-09-21","v":6184,"t":null},{"w":"2026-09-28","v":6125,"t":null},{"w":"2026-10-05","v":6807,"t":null},{"w":"2026-10-12","v":6786,"t":null},{"w":"2026-10-19","v":7310,"t":null},{"w":"2026-10-26","v":7191,"t":null},{"w":"2026-11-02","v":7628,"t":null},{"w":"2026-11-09","v":7729,"t":null},{"w":"2026-11-16","v":7589,"t":null},{"w":"2026-11-23","v":12576,"t":null}],"seasonal":[{"year":"2024","quarter":"Q3","weeks":14,"kept":true,"index":95},{"year":"2024","quarter":"Q4","weeks":13,"kept":true,"index":110},{"year":"2025","quarter":"Q1","weeks":13,"kept":true,"index":95},{"year":"2025","quarter":"Q2","weeks":13,"kept":true,"index":91},{"year":"2025","quarter":"Q3","weeks":13,"kept":true,"index":92},{"year":"2025","quarter":"Q4","weeks":13,"kept":true,"index":107},{"year":"2026","quarter":"Q1","weeks":13,"kept":true,"index":99},{"year":"2026","quarter":"Q2","weeks":8,"kept":true,"index":96},{"year":"Average","quarter":"Q1","weeks":26,"kept":true,"index":97},{"year":"Average","quarter":"Q2","weeks":21,"kept":true,"index":94},{"year":"Average","quarter":"Q3","weeks":27,"kept":true,"index":94},{"year":"Average","quarter":"Q4","weeks":26,"kept":true,"index":109}],"juno_weekly":[{"w":"2025-06-16","u":138,"c":18.2,"s":3.3},{"w":"2025-06-23","u":129,"c":20.2,"s":3.4},{"w":"2025-06-30","u":138,"c":19.2,"s":1.9},{"w":"2025-07-07","u":146,"c":12.8,"s":2.2},{"w":"2025-07-14","u":154,"c":14.7,"s":1.6},{"w":"2025-07-21","u":177,"c":13.5,"s":2.9},{"w":"2025-07-28","u":174,"c":20,"s":4.3},{"w":"2025-08-04","u":165,"c":14.1,"s":4.9},{"w":"2025-08-11","u":206,"c":16.5,"s":4.9},{"w":"2025-08-18","u":179,"c":15.8,"s":3.1},{"w":"2025-08-25","u":205,"c":16.6,"s":2.8},{"w":"2025-09-01","u":223,"c":22.1,"s":5.9},{"w":"2025-09-08","u":203,"c":19,"s":4},{"w":"2025-09-15","u":244,"c":16.6,"s":5.3},{"w":"2025-09-22","u":239,"c":13.7,"s":2.7},{"w":"2025-09-29","u":245,"c":17.6,"s":4.1},{"w":"2025-10-06","u":249,"c":20.4,"s":4.2},{"w":"2025-10-13","u":281,"c":17.8,"s":5.2},{"w":"2025-10-20","u":290,"c":20,"s":5.8},{"w":"2025-10-27","u":309,"c":18.6,"s":6.7},{"w":"2025-11-03","u":305,"c":17,"s":4},{"w":"2025-11-10","u":348,"c":16.9,"s":5},{"w":"2025-11-17","u":368,"c":17.4,"s":5},{"w":"2025-11-24","u":384,"c":20.6,"s":2.8},{"w":"2025-12-01","u":408,"c":17.7,"s":4.1},{"w":"2025-12-08","u":440,"c":18.2,"s":4.5},{"w":"2025-12-15","u":431,"c":17.2,"s":3.9},{"w":"2025-12-22","u":472,"c":19.3,"s":8.6},{"w":"2025-12-29","u":485,"c":15,"s":5.4},{"w":"2026-01-05","u":520,"c":17.6,"s":8.2},{"w":"2026-01-12","u":528,"c":16.8,"s":5.9},{"w":"2026-01-19","u":547,"c":14,"s":4.6},{"w":"2026-01-26","u":558,"c":17.5,"s":4.4},{"w":"2026-02-02","u":616,"c":16.2,"s":7.1},{"w":"2026-02-09","u":619,"c":16.2,"s":9.3},{"w":"2026-02-16","u":637,"c":17.2,"s":7.5},{"w":"2026-02-23","u":679,"c":16,"s":8},{"w":"2026-03-02","u":712,"c":16.6,"s":8.4},{"w":"2026-03-09","u":717,"c":24.2,"s":11.2},{"w":"2026-03-16","u":739,"c":23.2,"s":11.5},{"w":"2026-03-23","u":784,"c":24,"s":12.7},{"w":"2026-03-30","u":768,"c":25.4,"s":12.3},{"w":"2026-04-06","u":811,"c":27.4,"s":10.6},{"w":"2026-04-13","u":848,"c":25,"s":12.6},{"w":"2026-04-20","u":870,"c":27,"s":12.4},{"w":"2026-04-27","u":848,"c":25.1,"s":12.1},{"w":"2026-05-04","u":880,"c":25.1,"s":12.9},{"w":"2026-05-11","u":886,"c":24.9,"s":13.7},{"w":"2026-05-18","u":874,"c":24.2,"s":11.3},{"w":"2026-05-25","u":910,"c":23.7,"s":14.1},{"w":"2026-06-01","u":916,"c":26,"s":12.7},{"w":"2026-06-08","u":908,"c":25.6,"s":10.6},{"w":"2026-06-15","u":953,"c":25.8,"s":12.4},{"w":"2026-06-22","u":983,"c":24.6,"s":14},{"w":"2026-06-29","u":1001,"c":25,"s":13.5},{"w":"2026-07-06","u":1058,"c":25.6,"s":10.1},{"w":"2026-07-13","u":1028,"c":23.6,"s":11.8},{"w":"2026-07-20","u":1064,"c":23.3,"s":11.4},{"w":"2026-07-27","u":1063,"c":26.4,"s":13},{"w":"2026-08-03","u":1063,"c":24.3,"s":13.6},{"w":"2026-08-10","u":1057,"c":24.4,"s":13.2},{"w":"2026-08-17","u":1107,"c":24.8,"s":11.2},{"w":"2026-08-24","u":1115,"c":25.2,"s":12.9},{"w":"2026-08-31","u":1149,"c":27.1,"s":13.7},{"w":"2026-09-07","u":1164,"c":24.2,"s":15.3},{"w":"2026-09-14","u":1176,"c":25.2,"s":13.4},{"w":"2026-09-21","u":1154,"c":25.2,"s":15.4},{"w":"2026-09-28","u":1180,"c":27.1,"s":13.3},{"w":"2026-10-05","u":1224,"c":26.3,"s":14.2},{"w":"2026-10-12","u":1254,"c":27.3,"s":14.5},{"w":"2026-10-19","u":1220,"c":26.5,"s":12.7},{"w":"2026-10-26","u":1266,"c":28.8,"s":13.7},{"w":"2026-11-02","u":1274,"c":28.5,"s":14.3},{"w":"2026-11-09","u":1303,"c":27.7,"s":14.6},{"w":"2026-11-16","u":1315,"c":28.6,"s":12.9},{"w":"2026-11-23","u":1257,"c":27.5,"s":7.4}],"juno_monthly":[{"m":"2024-12","n":7997,"j":0},{"m":"2025-01","n":7587,"j":0},{"m":"2025-02","n":6233,"j":0},{"m":"2025-03","n":7022,"j":0},{"m":"2025-04","n":7255,"j":0},{"m":"2025-05","n":8474,"j":0},{"m":"2025-06","n":9565,"j":164},{"m":"2025-07","n":11899,"j":272},{"m":"2025-08","n":10796,"j":432},{"m":"2025-09","n":11714,"j":524},{"m":"2025-10","n":13388,"j":682},{"m":"2025-11","n":16818,"j":691},{"m":"2025-12","n":20545,"j":1015},{"m":"2026-01","n":19257,"j":1113},{"m":"2026-02","n":17291,"j":1294},{"m":"2026-03","n":19298,"j":2170},{"m":"2026-04","n":20911,"j":2559},{"m":"2026-05","n":21899,"j":2780},{"m":"2026-06","n":22950,"j":2846},{"m":"2026-07","n":27043,"j":3255},{"m":"2026-08","n":25577,"j":3195},{"m":"2026-09","n":26380,"j":3883},{"m":"2026-10","n":30500,"j":4122},{"m":"2026-11","n":38868,"j":4456}],"selection":[{"k":0,"n":20640,"o":2.22,"v":0},{"k":1,"n":1023,"o":0.45,"v":0.19},{"k":2,"n":1074,"o":1.32,"v":0.44},{"k":3,"n":1287,"o":2.62,"v":0.98},{"k":4,"n":1973,"o":7.32,"v":2.9}],"channels":[{"c":"Apple Search Ads","k":"FR","n":432,"p":30.6},{"c":"Apple Search Ads","k":"US","n":548,"p":26.6},{"c":"Influencers","k":"FR","n":1227,"p":22},{"c":"Influencers","k":"US","n":1258,"p":22.8},{"c":"Organic","k":"FR","n":3430,"p":27.5},{"c":"Organic","k":"US","n":1924,"p":25.8},{"c":"Paid search","k":"FR","n":1648,"p":28.9},{"c":"Paid search","k":"US","n":1969,"p":25.9},{"c":"Paid social","k":"FR","n":2428,"p":21.5},{"c":"Paid social","k":"US","n":3767,"p":22.2},{"c":"Referral","k":"FR","n":2613,"p":28.4},{"c":"Referral","k":"US","n":1276,"p":27.7}],"rev_channel":[{"c":"Price alert","n":1026,"v":3.22},{"c":"In-app browser","n":52905,"v":2.14},{"c":"Browser extension","n":25969,"v":2.12},{"c":"Juno","n":11132,"v":2.07},{"c":"Web app","n":1635,"v":2.06},{"c":"Missing cashback claim","n":242,"v":2.02},{"c":"Linked card","n":2322,"v":1.13}],"retention":[{"m":"Active in days 31–60","nj":46.1,"j":63.7,"c":50.2,"t":49},{"m":"Active in days 61–90","nj":37.8,"j":52.4,"c":41.8,"t":39},{"m":"2+ purchases in 90 days","nj":32.7,"j":60,"c":37.1,"t":37.1}],"retention_n":{"nj":29315,"j":5311,"c":1613,"t":1676},"rev_per_user":{"nj":3.38,"j":7.71,"c":3.88,"t":4.18},"ab":{"c":[692,1613],"t":[765,1676],"jc":null},"version":[{"v":"Juno 1.x","n":17366,"click":38.9,"buy":17.1},{"v":"Juno 2.0","n":43669,"click":46.8,"buy":25.4}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf1 = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nf0 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
+const eur = (v) => (Math.abs(v) >= 1000 ? '€' + nf1.format(v / 1000) + 'k' : '€' + nf0.format(v));
+const sgn = (v) => (v > 0 ? '+' : v < 0 ? '−' : '');
+const pct = (v) => sgn(v) + nf1.format(Math.abs(v)) + '%';
+const pts = (v) => sgn(v) + nf1.format(Math.abs(v)) + ' pts';
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (s) => { const p = s.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
+const fmtWeek = (t) => { const d = new Date(t); return 'Week of ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+const YC = { '2024': 'var(--grey)', '2025': 'var(--ink)', '2026': 'var(--green)', 'Average': 'var(--deep)' };
+const tip = $('tip');
+const showTip = (ev, html) => { tip.innerHTML = html; tip.style.display = 'block'; const w = tip.offsetWidth; let x = ev.pageX + 14; if (x + w > document.documentElement.clientWidth - 8) x = ev.pageX - w - 14; tip.style.left = x + 'px'; tip.style.top = (ev.pageY - 10) + 'px'; };
+const hideTip = () => { tip.style.display = 'none'; };
+
+/* Tabs */
+const pages = ['summary', 'juno', 'revenue'];
+const route = () => { const h = location.hash.slice(1); const cur = pages.includes(h) ? h : 'summary';
+  pages.forEach((p) => { $('p-' + p).classList.toggle('on', p === cur); });
+  document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.p === cur ? 'page' : 'false'));
+  requestAnimationFrame(drawAll); };
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+
+/* HTML bars: rows of grouped bars, optionally diverging around 0 */
+const bars = (el, rows, opt = {}) => {
+  const vals = rows.flatMap((r) => r.b.map((b) => b.v));
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals, opt.ref || 0);
+  const span = hi - lo || 1, z = (-lo / span) * 100, sc = 78;
+  el.innerHTML = rows.map((r, i) => '<div class="brow"' + (opt.click ? ' style="cursor:pointer"' : '') + ' data-i="' + i + '"><span class="lab"' + (r.sel ? ' style="text-decoration:underline 3px var(--green)"' : '') + '>' + esc(r.l) + '</span><span class="set">' +
+    r.b.map((b, j) => { const w = Math.abs(b.v) / span * sc; const neg = b.v < 0;
+      const style = 'width:' + w.toFixed(2) + '%;background:' + b.c + (b.o ? ';outline:1.5px solid var(--ink);outline-offset:-1.5px' : '') + (r.dim ? ';opacity:.35' : '');
+      return '<span class="bar" data-j="' + j + '" style="' + (lo < 0 ? 'padding-left:' + (neg ? (z * sc / 100 - w).toFixed(2) : (z * sc / 100).toFixed(2)) + '%' : '') + '">' +
+        (neg ? '<span class="t">' + esc(b.t) + '</span>' : '') + '<span class="f" style="' + style + '"></span>' + (neg ? '' : '<span class="t">' + esc(b.t) + '</span>') + '</span>'; }).join('') +
+    '</span></div>').join('');
+  el.querySelectorAll('.bar').forEach((node) => { const r = rows[+node.closest('.brow').dataset.i], b = r.b[+node.dataset.j];
+    if (b.tip) { node.addEventListener('pointermove', (ev) => showTip(ev, '<b>' + esc(r.l) + (b.n ? ' · ' + esc(b.n) : '') + '</b>' + esc(b.tip))); node.addEventListener('pointerleave', hideTip); } });
+  if (opt.click) el.querySelectorAll('.brow').forEach((n) => n.addEventListener('click', () => opt.click(rows[+n.dataset.i])));
+};
+
+/* SVG line chart with optional marker, trend and shaded periods */
+const line = (el, pts, o) => {
+  const W = el.clientWidth, H = el.clientHeight; if (!W) return;
+  const narrow = W < 520, ys = pts.map((p) => Math.max(p.y, p.t || 0)), yMax = Math.max(...ys) * 1.1;
+  const step = Math.pow(10, Math.floor(Math.log10(yMax / 4))); const tick = [1, 2, 2.5, 5, 10].map((m) => m * step).find((s) => yMax / s <= 5);
+  const top = Math.ceil(yMax / tick) * tick, ticks = []; for (let v = 0; v <= top + 1e-9; v += tick) ticks.push(v);
+  const L = Math.max(...ticks.map((t) => o.yFmt(t).length)) * 7.5 + 10, R = 10, T = 12, B = 26;
+  const x0 = pts[0].x, x1 = pts[pts.length - 1].x, X = (x) => L + (x - x0) / (x1 - x0) * (W - L - R), Y = (y) => H - B - y / top * (H - T - B);
+  let s = '';
+  (o.bands || []).forEach((b) => { const a = Math.max(L, X(b.a)), e = Math.min(W - R, X(b.b)); s += '<rect x="' + a + '" y="' + T + '" width="' + Math.max(2, e - a) + '" height="' + (H - T - B) + '" fill="' + (b.neg ? 'var(--grey)' : 'var(--green)') + '" opacity="' + b.op + '"/>'; });
+  ticks.forEach((t) => { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="var(--line)"/><text x="' + (L - 6) + '" y="' + Y(t) + '" dy=".32em" text-anchor="end">' + esc(o.yFmt(t)) + '</text>'; });
+  const d0 = new Date(x0); let m = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1); const every = narrow ? 6 : (x1 - x0) > 6e10 ? 6 : 3;
+  for (; m <= x1; m = Date.UTC(new Date(m).getUTCFullYear(), new Date(m).getUTCMonth() + every, 1)) { const d = new Date(m); s += '<text x="' + X(m) + '" y="' + (H - 6) + '" text-anchor="middle">' + MON[d.getUTCMonth()] + ' ' + String(d.getUTCFullYear()).slice(2) + '</text>'; }
+  if (o.marker) { const mx = X(o.marker); s += '<rect x="' + mx + '" y="' + T + '" width="' + (W - R - mx) + '" height="' + (H - T - B) + '" fill="var(--green)" opacity=".13"/><line x1="' + mx + '" x2="' + mx + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--ink)" stroke-dasharray="3 3"/><text class="v" x="' + (mx + 5) + '" y="' + (T + 12) + '">Juno 2.0</text>'; }
+  const path = (k) => pts.filter((p) => p[k] != null).map((p, i) => (i ? 'L' : 'M') + X(p.x).toFixed(1) + ',' + Y(p[k]).toFixed(1)).join('');
+  if (o.trend) s += '<path d="' + path('t') + '" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-dasharray="5 4"/>';
+  s += '<path d="' + path('y') + '" fill="none" stroke="var(--ink)" stroke-width="2.2"/>';
+  s += '<circle id="' + el.id + '-dot" r="4.5" fill="var(--green)" stroke="var(--ink)" stroke-width="1.5" visibility="hidden"/><rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/>';
+  el.innerHTML = '<svg role="img" aria-label="' + esc(o.aria) + '">' + s + '</svg>';
+  const svg = el.firstChild, dot = svg.querySelector('circle');
+  svg.addEventListener('pointermove', (ev) => { const r = svg.getBoundingClientRect(), t = x0 + (ev.clientX - r.left - L) / (W - L - R) * (x1 - x0);
+    let best = pts[0]; pts.forEach((p) => { if (Math.abs(p.x - t) < Math.abs(best.x - t)) best = p; });
+    dot.setAttribute('cx', X(best.x)); dot.setAttribute('cy', Y(best.y)); dot.setAttribute('visibility', 'visible'); showTip(ev, '<b>' + fmtWeek(best.x) + '</b>' + o.tip(best).map(esc).join('<br>')); });
+  svg.addEventListener('pointerleave', () => { dot.setAttribute('visibility', 'hidden'); hideTip(); });
+};
+
+/* SVG grouped columns for quarters × years */
+const columns = (el) => {
+  const W = el.clientWidth, H = el.clientHeight; if (!W) return;
+  const Q = ['Q1', 'Q2', 'Q3', 'Q4'], years = ['2024', '2025', '2026'], get = (q, y) => D.quarterly.find((r) => r.quarter === q && r.year === y);
+  const max = Math.max(...D.quarterly.map((r) => r.revenue_eur)) * 1.18, L = 8, B = 26, T = 8, gw = (W - L) / 4, bw = Math.min(46, gw / 3.6);
+  const Y = (v) => H - B - v / max * (H - T - B); let s = '<line x1="' + L + '" x2="' + W + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="var(--line)"/>';
+  Q.forEach((q, i) => { const cx = L + gw * i + gw / 2; s += '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle" class="v">' + q + '</text>';
+    years.forEach((y, j) => { const r = get(q, y); if (!r) return; const x = cx + (j - 1.5) * (bw + 3), yy = Y(r.revenue_eur);
+      s += '<rect data-q="' + q + '" data-y="' + y + '" x="' + x + '" y="' + yy + '" width="' + bw + '" height="' + (H - B - yy) + '" rx="5" fill="' + YC[y] + '"' + (y === '2026' ? ' stroke="var(--ink)" stroke-width="1.5"' : '') + '/>';
+      if (y === '2026' || W > 640) s += '<text class="v" x="' + (x + bw / 2) + '" y="' + (yy - 6) + '" text-anchor="middle" style="font-size:' + (y === '2026' ? 13 : 11) + 'px">' + esc(eur(r.revenue_eur)) + (r.partial ? '*' : '') + '</text>'; }); });
+  el.innerHTML = '<svg role="img" aria-label="Columns: net revenue of each quarter in 2024, 2025 and 2026">' + s + '</svg>';
+  el.querySelectorAll('rect[data-q]').forEach((n) => { const r = get(n.dataset.q, n.dataset.y);
+    n.addEventListener('pointermove', (ev) => showTip(ev, '<b>' + esc(r.period) + (r.partial ? ' (' + esc(r.months_label) + ')' : '') + '</b>' + esc(eur(r.revenue_eur)) + (r.yoy_growth_pct != null ? '<br>' + esc(pct(r.yoy_growth_pct)) + ' vs same months of ' + (+r.year - 1) : ''))); n.addEventListener('pointerleave', hideTip); });
+};
+
+/* Retention comparison, shared by pages 1 and 2 */
+const retention = (el) => {
+  const rows = []; D.retention.forEach((r) => { rows.push({ l: r.m + ' · observed', b: [{ v: r.nj, c: 'var(--grey)', t: nf1.format(r.nj) + '%', n: 'No Juno in first 14 days', tip: nf1.format(r.nj) + '% of ' + nf0.format(D.retention_n.nj) + ' members' }, { v: r.j, c: 'var(--green)', o: 1, t: nf1.format(r.j) + '%', n: 'Juno in first 14 days', tip: nf1.format(r.j) + '% of ' + nf0.format(D.retention_n.j) + ' members' }] });
+    rows.push({ l: r.m + ' · A/B test', b: [{ v: r.c, c: 'var(--grey)', t: nf1.format(r.c) + '%', n: 'Control', tip: nf1.format(r.c) + '% of ' + nf0.format(D.retention_n.c) + ' members' }, { v: r.t, c: 'var(--ink)', t: nf1.format(r.t) + '%', n: 'Juno shown at onboarding', tip: nf1.format(r.t) + '% of ' + nf0.format(D.retention_n.t) + ' members' }] }); });
+  el.innerHTML = '<div class="legend" style="margin-bottom:10px"><span><i style="background:var(--grey)"></i>No Juno / control</span><span><i style="background:var(--green);outline:1.5px solid var(--ink)"></i>Uses Juno (observed)</span><span><i style="background:var(--ink)"></i>Shown Juno (test)</span></div><div class="bars"></div>';
+  bars(el.lastChild, rows);
+};
+
+/* Page 2 tables and bars */
+const CI = [['Active in days 31–60', -1.2, -4.6, 2.2], ['Active in days 61–90', -2.8, -6.2, 0.6], ['2+ purchases in 90 days', 0.0, -3.3, 3.3]];
+$('j-ret-t').innerHTML = D.retention.map((r, i) => '<tr><td>' + esc(r.m) + '</td><td>' + nf1.format(r.nj) + '% → ' + nf1.format(r.j) + '%</td><td class="g">' + pts(r.j - r.nj) + '</td><td>' + nf1.format(r.c) + '% → ' + nf1.format(r.t) + '%</td><td>' + pts(CI[i][1]) + ' (' + pts(CI[i][2]) + ' to ' + pts(CI[i][3]) + ')</td></tr>').join('') +
+  '<tr><td>Net revenue per member</td><td>€' + D.rev_per_user.nj.toFixed(2) + ' → €' + D.rev_per_user.j.toFixed(2) + '</td><td class="g">+€' + (D.rev_per_user.j - D.rev_per_user.nj).toFixed(2) + '</td><td>€' + D.rev_per_user.c.toFixed(2) + ' → €' + D.rev_per_user.t.toFixed(2) + '</td><td>+€0.30 (not tested)</td></tr>';
+bars($('j-version'), [{ l: 'Clicked to a merchant', b: D.version.map((v, i) => ({ v: v.click, c: i ? 'var(--green)' : 'var(--grey)', o: i, t: nf1.format(v.click) + '%', n: v.v, tip: nf1.format(v.click) + '% of ' + nf0.format(v.n) + ' conversations' })) },
+  { l: 'Ended in a purchase', b: D.version.map((v, i) => ({ v: v.buy, c: i ? 'var(--green)' : 'var(--grey)', o: i, t: nf1.format(v.buy) + '%', n: v.v, tip: nf1.format(v.buy) + '% of ' + nf0.format(v.n) + ' conversations' })) }]);
+bars($('j-value'), D.rev_channel.map((r) => ({ l: r.c, b: [{ v: r.v, c: r.c === 'Juno' ? 'var(--green)' : 'var(--grey)', o: r.c === 'Juno', t: '€' + r.v.toFixed(2), tip: '€' + r.v.toFixed(2) + ' per purchase · ' + nf0.format(r.n) + ' validated purchases' }] })));
+const SL = ['No conversation', '1 conversation', '2–3 conversations', '4–7 conversations', '8+ conversations'];
+bars($('j-sel'), D.selection.map((r) => ({ l: SL[r.k], b: [{ v: r.o, c: 'var(--ink)', t: r.o.toFixed(1), n: 'Outside Juno', tip: r.o.toFixed(2) + ' purchases per member · ' + nf0.format(r.n) + ' members' }, { v: r.v, c: 'var(--green)', t: r.v.toFixed(1), n: 'Through Juno', tip: r.v.toFixed(2) + ' purchases per member' }] })));
+const chans = [...new Set(D.channels.map((r) => r.c))].sort((a, b) => { const avg = (c) => { const s = D.channels.filter((r) => r.c === c); return s.reduce((x, r) => x + r.p * r.n, 0) / s.reduce((x, r) => x + r.n, 0); }; return avg(b) - avg(a); });
+bars($('j-chan'), chans.map((c) => ({ l: c, b: ['FR', 'US'].map((k) => { const r = D.channels.find((x) => x.c === c && x.k === k); return { v: r.p, c: k === 'FR' ? 'var(--ink)' : 'var(--green)', t: nf1.format(r.p) + '%', n: k === 'FR' ? 'France' : 'United States', tip: nf1.format(r.p) + '% of ' + nf0.format(r.n) + ' new members' }; }) })));
+
+/* Page 3 */
+$('r-yoy').innerHTML = D.yoy.map((r) => '<tr><td>' + r.quarter + '</td><td>' + eur(r.revenue_2024_eur) + '</td><td>' + eur(r.revenue_2025_eur) + '</td><td>' + eur(r.revenue_2026_eur) + (r.note_2026 ? '*' : '') + '</td><td class="g">' + pct(r.growth_2025_pct) + '</td><td class="g">' + pct(r.growth_2026_pct) + '</td></tr>').join('');
+const ORDER = ['black_friday', 'christmas', 'prime_day', 'back_to_school', 'fr_summer_sales', 'fr_winter_sales', 'august_slowdown', 'year_end_lull'];
+const keys = ORDER.filter((k) => D.periods.some((p) => p.key === k));
+const pname = (k) => D.periods.find((p) => p.key === k).period;
+let sel = '';
+const drawChips = () => { $('r-chips').innerHTML = ['', ...keys].map((k) => '<button type="button" data-k="' + k + '" aria-pressed="' + (sel === k) + '">' + esc(k ? pname(k) : 'All periods') + '</button>').join('');
+  $('r-chips').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { sel = b.dataset.k; drawRevenueInteractive(); })); };
+const drawUplift = () => bars($('r-up'), keys.map((k) => ({ l: pname(k), sel: sel === k, dim: sel && sel !== k, b: ['2024', '2025', '2026'].map((y) => D.periods.find((p) => p.key === k && p.year === y)).filter(Boolean).map((p) => ({ v: p.uplift_pct, c: YC[p.year], t: pct(p.uplift_pct), n: p.year, tip: pct(p.uplift_pct) + ' · ' + eur(p.avg_weekly_revenue_eur) + ' per week vs ' + eur(p.normal_week_eur) + ' normally' })) })),
+  { click: (r) => { const k = keys.find((x) => pname(x) === r.l); sel = sel === k ? '' : k; drawRevenueInteractive(); } });
+const drawTime = () => { const el = $('r-time');
+  line(el, D.weekly.map((w) => ({ x: day(w.w), y: w.v, t: w.t })), { trend: true, yFmt: (v) => eur(v), aria: 'Weekly net revenue with its trend and key retail periods shaded',
+    bands: D.periods.map((p) => ({ a: day(p.first_week), b: day(p.last_week) + 7 * 864e5, neg: p.uplift_pct < 0, op: sel ? (sel === p.key ? .55 : .05) : .25 })),
+    tip: (p) => ['Net revenue: ' + eur(p.y), ...(p.t ? ['Trend: ' + eur(p.t)] : []), ...D.periods.filter((q) => day(q.first_week) <= p.x && p.x <= day(q.last_week)).map((q) => q.period + ': ' + pct(q.uplift_pct) + ' vs a normal week')] }); };
+const drawRevenueInteractive = () => { drawChips(); drawUplift(); drawTime(); };
+const idxRows = ['Q1', 'Q2', 'Q3', 'Q4'].map((q) => ({ l: q, b: ['2024', '2025', '2026', 'Average'].map((y) => D.seasonal.find((r) => r.quarter === q && r.year === y)).filter(Boolean).map((r) => ({ v: r.index - 100, c: YC[r.year], t: String(r.index), n: r.year, tip: 'Index ' + r.index + ' · ' + r.weeks + ' weeks' })) }));
+bars($('r-idx'), idxRows);
+
+/* Figures sized to their boxes */
+const drawAll = () => {
+  columns($('s-quarters')); columns($('r-quarters'));
+  const jw = D.juno_weekly.map((r) => ({ x: day(r.w), u: r.u, c: r.c, s: r.s }));
+  line($('j-share'), jw.map((r) => ({ x: r.x, y: r.s })), { marker: day('2026-03-09'), yFmt: (v) => v + '%', aria: 'Weekly share of net revenue made through Juno', tip: (p) => ['Share via Juno: ' + nf1.format(p.y) + '%'] });
+  line($('j-users'), jw.map((r) => ({ x: r.x, y: r.u })), { marker: day('2026-03-09'), yFmt: (v) => nf0.format(v), aria: 'Weekly members with a shopping conversation', tip: (p) => [nf0.format(p.y) + ' members'] });
+  line($('j-conv'), jw.map((r) => ({ x: r.x, y: r.c })), { marker: day('2026-03-09'), yFmt: (v) => v + '%', aria: 'Weekly share of shopping conversations ending in a purchase', tip: (p) => [nf1.format(p.y) + '% of conversations'] });
+  drawTime();
+};
+retention($('s-ret')); retention($('j-ret')); drawChips(); drawUplift();
+const ro = new ResizeObserver(() => drawAll()); document.querySelectorAll('.fig').forEach((f) => ro.observe(f));
+route();
+}
+</script>
+</body>
+</html>

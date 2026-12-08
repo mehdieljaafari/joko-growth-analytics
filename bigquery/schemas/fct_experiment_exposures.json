@@ -1,0 +1,27 @@
+[
+  {
+    "name": "experiment_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "user_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "variant",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "first_exposed_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "platform",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

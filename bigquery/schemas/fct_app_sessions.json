@@ -1,0 +1,42 @@
+[
+  {
+    "name": "session_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "user_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "started_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "platform",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "app_version",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "duration_sec",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "screens_viewed",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "opened_juno",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  }
+]

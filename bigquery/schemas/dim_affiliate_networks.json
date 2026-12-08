@@ -1,0 +1,22 @@
+[
+  {
+    "name": "network_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "network_name",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "reporting_currency",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "headquarters",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

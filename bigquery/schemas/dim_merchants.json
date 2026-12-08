@@ -1,0 +1,62 @@
+[
+  {
+    "name": "merchant_sk",
+    "type": "INT64",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "merchant_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "merchant_name",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "category",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "countries",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "network_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "commission_rate",
+    "type": "FLOAT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "user_cashback_rate",
+    "type": "FLOAT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "card_linked_eligible",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "valid_from",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "valid_to",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "is_current",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  }
+]

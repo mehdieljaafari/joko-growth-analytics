@@ -1,0 +1,27 @@
+[
+  {
+    "name": "rate_date",
+    "type": "DATE",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "base_currency",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "quote_currency",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "rate",
+    "type": "FLOAT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "source",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

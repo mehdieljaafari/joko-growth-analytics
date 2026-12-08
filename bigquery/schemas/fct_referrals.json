@@ -1,0 +1,47 @@
+[
+  {
+    "name": "referral_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "referrer_user_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "referee_user_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "referee_created_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "qualified_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "reward_amount",
+    "type": "NUMERIC",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "reward_currency",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "reward_status",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "revoked_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  }
+]
